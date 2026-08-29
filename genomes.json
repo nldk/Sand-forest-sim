@@ -1,0 +1,59 @@
+{
+  "LeafNerve": {
+    "buildCost": 500,
+    "foodGrothThreshold": 500,
+    "foodReserve": 500,
+    "foodThroughput": 1000,
+    "lightConvertionRate": 0,
+    "lightGrowThreshold": 12000,
+    "maxHealth": 50,
+    "upkeep": 5,
+    "waterThroughput": 1000
+  },
+  "LeafTissue": {
+    "buildCost": 100,
+    "foodGrothThreshold": 300,
+    "foodReserve": 200,
+    "foodThroughput": 100,
+    "lightConvertionRate": 50,
+    "lightGrowThreshold": 40000,
+    "maxHealth": 5,
+    "upkeep": 1,
+    "waterThroughput": 100
+  },
+  "Root": {
+    "buildCost": 400,
+    "foodGrothThreshold": 3000,
+    "foodReserve": 500,
+    "foodThroughput": 2000,
+    "lightConvertionRate": 0,
+    "lightGrowThreshold": 0,
+    "maxHealth": 20,
+    "upkeep": 3,
+    "waterThroughput": 2000
+  },
+  "Seed": {
+    "buildCost": 50,
+    "foodGrothThreshold": 0,
+    "foodReserve": 200,
+    "foodThroughput": 0,
+    "lightConvertionRate": 0,
+    "lightGrowThreshold": 0,
+    "maxHealth": 3,
+    "upkeep": 1,
+    "waterThroughput": 0
+  },
+  "Stem": {
+    "buildCost": 100,
+    "foodGrothThreshold": 300,
+    "foodReserve": 200,
+    "foodThroughput": 5000,
+    "lightConvertionRate": 0,
+    "lightGrowThreshold": 80,
+    "maxHealth": 500,
+    "upkeep": 10,
+    "waterThroughput": 5000
+  },
+  "leaf nerve": null,
+  "leaf tissue": null
+}
