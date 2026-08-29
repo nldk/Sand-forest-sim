@@ -21,6 +21,7 @@ enum class Kind{
     Rock,
     Water,
     Air,
+    DeadCell,
 };
 struct Cell{
     public:
@@ -162,4 +163,16 @@ struct Water : Cell{
         this->kind = Kind::Water;
     };
     void update(World* world,int x ,int y) override;
+};
+struct DeadCell : Cell{
+    uint32_t age = 0;
+    uint32_t maxAge;
+    Kind decayKind = Kind::Air;
+    DeadCell() = default;
+    DeadCell(uint32_t maxHealth,Kind decayKind = Kind::Air){
+        maxAge = maxHealth*1000;
+        kind = Kind::DeadCell;
+        this->decayKind = decayKind;
+    }
+    void update(World* world, int x, int y) override;
 };

@@ -124,6 +124,9 @@ void World::render(PixelWindow* window){
                 case Kind::LeafNerve:{
                     this->screen[x + y * this->width] = 0xFF2E6B1F; //vein green
                 };break;
+                case Kind::DeadCell:{
+                    this->screen[x + y *this->width] = 0x00000000;
+                };break;
                 default:{
                     this->screen[x + y * this->width] = 0xFFFF00FF; //magenta: unhandled kind
                 };break;

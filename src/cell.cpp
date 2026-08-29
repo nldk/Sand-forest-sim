@@ -23,7 +23,7 @@ void Rock::update(World* world, int x, int y){
 void Seed::update(World* world, int x, int y){
     food--;
     if (food<0) {
-        world->setCellAt(x, y, new Cell(Kind::Air));
+        world->setCellAt(x, y, new DeadCell(genomes[kind].maxHealth));
         return;
     }
     if (y + 1 >= world->height) {
@@ -47,7 +47,7 @@ void Seed::update(World* world, int x, int y){
 void Stem::update(World* world, int x, int y){
     food-= genomes[kind].upkeep;
     if (food<0) {
-        world->setCellAt(x, y, new Cell(Kind::Air));
+        world->setCellAt(x, y, new DeadCell(genomes[kind].maxHealth));
         return;
     }
     if (y + 1 >= world->height) {
@@ -151,7 +151,7 @@ void PlantCell::transport(World* world, int x, int y){
 void Root::update(World* world, int x, int y){
     food-= genomes[kind].upkeep;
     if (food<0) {
-        world->setCellAt(x, y, new Cell(Kind::Air));
+        world->setCellAt(x, y, new DeadCell(genomes[kind].maxHealth,Kind::Rock));
         return;
     }
     int i = x + y * world->width;
@@ -172,7 +172,7 @@ void LeafTissue::update(World* world, int x, int y){
     food += convertion;
     food-= genomes[kind].upkeep;
     if (food<0) {
-        world->setCellAt(x, y, new Cell(Kind::Air));
+        world->setCellAt(x, y, new DeadCell(genomes[kind].maxHealth));
         return;
     }
     transport(world, x, y);
@@ -181,7 +181,7 @@ void LeafTissue::update(World* world, int x, int y){
 void LeafNerve::update(World* world, int x, int y){
     food-= genomes[kind].upkeep;
     if (food<0) {
-        world->setCellAt(x, y, new Cell(Kind::Air));
+        world->setCellAt(x, y, new DeadCell(genomes[kind].maxHealth));
         return;
     }
     tryGrow(world, x, y);
@@ -554,4 +554,15 @@ void GenomeSet::saveToFile(std::string path){
 }
 GenomeSet::GenomeSet(std::string path){
     loadFromFile(path);
+}
+
+void DeadCell::update(World* world, int x, int y){
+    if (age >= maxAge){
+        if (decayKind == Kind::Water) {
+            world->setCellAt(x,y, new Water(maxAge));
+        }else{
+            world->setCellAt(x,y, new Cell(decayKind));
+        }
+    }
+    age++;
 }
