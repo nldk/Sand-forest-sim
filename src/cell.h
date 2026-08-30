@@ -1,7 +1,5 @@
 #pragma once
 
-// debug.h first: it defines DEBUG, and DEBUG gates member variables inside the
-// class bodies below and in world.h. Anything testing it must see it already set.
 #include "debug.h"
 
 #include <cstdint>
@@ -170,7 +168,7 @@ struct DeadCell : Cell{
     Kind decayKind = Kind::Air;
     DeadCell() = default;
     DeadCell(uint32_t maxHealth,Kind decayKind = Kind::Air){
-        maxAge = maxHealth*1000;
+        maxAge = maxHealth*100;
         kind = Kind::DeadCell;
         this->decayKind = decayKind;
     }

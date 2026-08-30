@@ -383,8 +383,8 @@ bool LeafNerve::tryGrow(World* world, int x, int y){
         Kind there = world->getCellAt(nx, ny)->kind;
         Kind k;
         if (there == Kind::Air) {
-            if (world->getLightAt(nx, ny) <= genomes[Kind::LeafTissue].lightGrowThreshold) {
-                if (isAllowedToGrow(world, nx, ny, Kind::LeafTissue, 4)) {
+            if (world->getLightAt(nx, ny) >= genomes[Kind::LeafTissue].lightGrowThreshold) {
+                if (isAllowedToGrow(world, nx, ny, Kind::LeafTissue, 2)) {
                     k = Kind::LeafTissue;
                     if (food - static_cast<int>(me.upkeep) < static_cast<int>(genomes[k].buildCost)) {
                         continue;
@@ -419,7 +419,13 @@ bool LeafNerve::tryGrow(World* world, int x, int y){
     if (n == 0) {
         return false;
     }
-    const Cand& c = cand[world->rng.below(static_cast<uint32_t>(n))];
+    Cand& c = cand[world->rng.below(static_cast<uint32_t>(n))];;
+    for (int i = 0; i < n; i++ ) {
+        if (cand[i].k == Kind::LeafTissue) {
+            c = cand[i];
+            break;
+        }
+    }
     Cell* build;
     switch (c.k) {
         case Kind::LeafTissue: {build = new LeafTissue(genomes[Kind::LeafTissue].lightConvertionRate, c.order, genomes);};break;
@@ -557,6 +563,7 @@ GenomeSet::GenomeSet(std::string path){
 }
 
 void DeadCell::update(World* world, int x, int y){
+    age++;
     if (age >= maxAge){
         if (decayKind == Kind::Water) {
             world->setCellAt(x,y, new Water(maxAge));
@@ -564,5 +571,4 @@ void DeadCell::update(World* world, int x, int y){
             world->setCellAt(x,y, new Cell(decayKind));
         }
     }
-    age++;
 }

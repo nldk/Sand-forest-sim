@@ -37,8 +37,8 @@ void runGame(const GenomeSet* genomesIn, bool startPaused = false){
         genomes = *genomesIn;
     }
     genomes.saveToFile("genomes");
-    world.createWorld(world.height - 5);
-    world.setCellAt(world.width / 2,0, new Seed(50, genomes));
+    world.createWorld();
+    //world.setCellAt(world.width / 2,0, new Seed(50, genomes));
     //world.setCellAt(world.width - 50,0, new Seed(50, genomes));
     int refreshRate = 60;
     SDL_DisplayMode mode;
@@ -57,12 +57,18 @@ void runGame(const GenomeSet* genomesIn, bool startPaused = false){
     #endif
 
     while (window.isOpen()) {
-        window.pumpEvents([&world, &window, &ticksPerSecond, &pause](const SDL_Event& e){
+        window.pumpEvents([&world, &window, &ticksPerSecond, &pause,&genomes](const SDL_Event& e){
             if (e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_EQUALS || e.key.keysym.sym == SDLK_KP_PLUS)) {
                 ticksPerSecond = (ticksPerSecond >= 32768) ? 65535 : ticksPerSecond * 2;
             }
             if (e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_MINUS || e.key.keysym.sym == SDLK_KP_MINUS)) {
                 ticksPerSecond = (ticksPerSecond <= 1) ? 1 : ticksPerSecond / 2;
+            }
+            if (e.type ==SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_RIGHT) {
+                int bx, by;
+                if (window.windowToBuffer(e.button.x, e.button.y, world.width, world.height, bx, by)) {
+                    world.setCellAt(bx, by, new Seed(50,genomes));
+                }
             }
             #ifdef DEBUG
             if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_l) {
@@ -175,8 +181,8 @@ int main(int argc, char *argv[]){
                 std::cout << "--genome [file]" << argv[1];
             }
         }
-        if (!strcmp(argv[1], "pause")) {
-            runGame(nullptr,false);
+        else {
+            runGame(nullptr,!strcmp(argv[1], "pause"));
         }
     }else {
         runGame(nullptr);
