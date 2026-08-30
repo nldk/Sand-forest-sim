@@ -1,12 +1,5 @@
 #include "world.h"
-#include "cell.h"
-#include "json.hpp"
-#include <algorithm>
-#include <cstdint>
-#include <fstream>
-#include <stdexcept>
-#include <string>
-#include "json.hpp"
+
 
 World::World(int width, int height){
     this->height = height;
@@ -21,7 +14,6 @@ World::World(int width, int height){
     memset(this->light, 0, this->size * sizeof(uint16_t));
     memset(this->moisture , 0, this->size * sizeof(uint16_t));
     rng = rng::Random();
-    botemRock = 20;
 }
 
 void World::setCellAt(int x, int y, Cell* cell,bool freeCell){
@@ -32,7 +24,7 @@ void World::setCellAt(int x, int y, Cell* cell,bool freeCell){
 }
 
 
-void World::createWorld(){
+void World::createWorld(int airY){
     // Reset the fields too: the trainer reuses one World for many runs, and
     // leftover moisture or tick state would leak from one run into the next.
     memset(this->light, 0, this->size * sizeof(uint16_t));
@@ -42,13 +34,13 @@ void World::createWorld(){
     this->rainTick = 0;
     this->lastRainingStateSwitch = 0;
     this->durationUntilRainStateSwitch = 0;
-    for (int y = 0; y<height - botemRock && y < this->height;y++){
+    for (int y = 0; y<airY && y < this->height;y++){
         for(int x = 0; x < this->width; x++){
             Cell* cell = new Cell(Kind::Air);
             setCellAt(x, y, cell);
         }
     }
-    for (int y = height - botemRock; y < this->height; y++) {
+    for (int y = airY; y < this->height; y++) {
         for(int x = 0; x < this->width; x++){
             Rock* rock = new Rock(10,100,10);
             setCellAt(x, y, rock);
@@ -238,12 +230,9 @@ void World::evaporate(int x, int y, Cell* cell, int tox, int toy){
     switch (cell->kind) {
         case Kind::Water:{
             Water* water = static_cast<Water*>(cell);
-            uint64_t maxEvaporation = (getLightAt(x, y) / UINT16_MAX)  * waterEvaporation;
-            uint16_t evaporation = std::min<uint16_t>(maxEvaporation , moistureProps[static_cast<int>(getCellAt(tox, toy)->kind)].capacity - water->water);
+            int evaporation = std::min<int>((getLightAt(x, y) / UINT16_MAX)  * waterEvaporation , moistureProps[static_cast<int>(getCellAt(tox, toy)->kind)].capacity - water->water);
             water->water -= evaporation;
             moisture[tox + toy * width] += evaporation; 
-            water->water -= std::min<uint16_t>(water->water, maxEvaporation);
-            
 
 #ifdef DEBUG
             // Water leaving for the sky, tracked so the books balance and a real
@@ -374,7 +363,7 @@ void World::rain(){
     if (currentTick >= lastRainingStateSwitch + durationUntilRainStateSwitch){
         raining = !raining;
         lastRainingStateSwitch = currentTick;
-        durationUntilRainStateSwitch = rng.below(maxRainInterval - minRainInterval) + minRainInterval;
+        durationUntilRainStateSwitch = rng.below(4000) + 1000;
     }
     rainTick++;
 }
@@ -416,40 +405,4 @@ World& World::operator=(World&& other) noexcept {
 }
 World::~World(){
     freeWorld();
-}
-
-void World::loadConfigFromFile(std::string path){
-    std::ifstream f(path);
-    if (!f) throw std::runtime_error("cannot open " + path);
-    nlohmann::json j = nlohmann::json::parse(f,nullptr, true);
-    if (!j.contains("width") && j.contains("height")) {
-        height = j["height"];
-        width = height;
-    }else if(!j.contains("height") && j.contains("width")) {
-        width = j["width"];
-        height = width;
-    }else if (j.contains("width") && j.contains("height")) {
-        width = j["width"];
-        height = j["height"];
-    }else {
-        throw std::runtime_error("invalid json " + path + " for a world. It specifies neither width nor height.");
-    }
-    minRainInterval = j.at("minimum rain interval");
-    maxRainInterval = j.at("maximum rain interval");
-    waterEvaporation = j.at("water evaporation speed");
-    moistureSpreadDivisor = j.at("moistureSpeadDivisor");
-    moistureSpreadPasses = j.at("moisture spread passes");
-    moistureSpreadMaxFlow = j.at("moisture spread max flow");
-    f.close();
-}
-
-void World::saveConfigToFile(std::string path){
-    std::ofstream f(path);
-    nlohmann::json j = nlohmann::json();
-    j["width"] = width;
-    j["height"] = height;
-    j["minimum rain interval"] = minRainInterval;
-    j["maximum rain interval"] = maxRainInterval;
-    j["water evaporation speed"] = waterEvaporation;
-    f.close();
 }
