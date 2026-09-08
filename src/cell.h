@@ -59,7 +59,7 @@ class GenomeSet{
 
     GenomeSet(const GenomeSet& other, bool mutate);
     GenomeSet(const std::string path);
-    void saveToFile(std::string path);
+    std::string saveToFile(std::string path);
     void loadFromFile(std::string path);
 
     Genome& operator[](Kind kind){ return genomes[static_cast<int>(kind)]; }

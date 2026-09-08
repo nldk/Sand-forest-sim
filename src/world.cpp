@@ -384,7 +384,6 @@ void World::freeWorld(){
     size = 0;
 }
 
-// Steal every buffer and leave `other` empty but destructible.
 static void takeFrom(World& to, World& from){
     to.width = from.width;   to.height = from.height;   to.size = from.size;
     to.screen = from.screen; to.light = from.light;     to.moisture = from.moisture;

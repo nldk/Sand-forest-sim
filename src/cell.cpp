@@ -497,9 +497,7 @@ bool Root::tryGrow(World* world, int x, int y){
     return true;
 }
 
-// The kinds that carry a genome, and the JSON key each is saved under. Save and
-// load both walk this one list, so the file format cannot drift between them
-// and does not depend on Kind's declaration order.
+
 static const struct { Kind kind; const char* name; } plantKindNames[] = {
     { Kind::LeafTissue, "LeafTissue" },
     { Kind::LeafNerve,  "LeafNerve"  },
@@ -528,13 +526,14 @@ void GenomeSet::loadFromFile(const std::string path){
     genomes[static_cast<int>(Kind::Air)] = Genome();
     genomes[static_cast<int>(Kind::Rock)] = Genome();
     genomes[static_cast<int>(Kind::Water)] = Genome();
+    f.close();
 }
 
-// Writes to exactly `path`, overwriting. Callers that want a history of files
-// pick distinct names themselves.
-void GenomeSet::saveToFile(std::string path){
+
+std::string GenomeSet::saveToFile(std::string path){
     static int id = 0;
-    std::ofstream o(path+"-"+std::to_string(id)+".json");
+    std::string pathTofile = path+"-"+std::to_string(id)+".json";
+    std::ofstream o(pathTofile);
     if (!o) throw std::runtime_error("cannot open " + path);
     nlohmann::json j;
     for (const auto& entry : plantKindNames) {
@@ -551,6 +550,8 @@ void GenomeSet::saveToFile(std::string path){
         a["foodReserve"]         = g.foodReserve;
     }
     o << j.dump(2) << '\n';
+    o.close();
+    return pathTofile;
 }
 GenomeSet::GenomeSet(std::string path){
     loadFromFile(path);
@@ -563,6 +564,8 @@ void DeadCell::update(World* world, int x, int y){
         }else{
             world->setCellAt(x,y, new Cell(decayKind));
         }
+        // setCellAt deleted `this` -- nothing may touch members past this point
+        return;
     }
     age++;
 }

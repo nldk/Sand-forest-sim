@@ -174,9 +174,8 @@ int main(int argc, char *argv[]){
             }else {
                 std::cout << "--genome [file]" << argv[1];
             }
-        }
-        if (!strcmp(argv[1], "pause")) {
-            runGame(nullptr,false);
+        }else {
+            runGame(nullptr,!strcmp(argv[1], "pause"));
         }
     }else {
         runGame(nullptr);
