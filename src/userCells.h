@@ -1,7 +1,11 @@
 #pragma once
 #include "cell.h"
 #include <cstdint>
+#include <functional>
 #include <string>
+#include <unordered_map>
+
+std::vector FunctionSymbols = {"root","stem","leafTisue","leafNerve"};
 
 enum class ExecutorLanguage{
     Python
@@ -21,6 +25,13 @@ class Executor{
     virtual BuildCell update(CellInfos cellinfos);
 };
 
-class PythonExecutor{
+class PythonExecutor : Executor{
     
+};
+
+class DllExecutor : Executor{
+    std::unordered_map<std::string, std::function<BuildCell(CellInfos)>> functions;
+    void* dll = nullptr;
+    bool setup(std::string path) override;
+
 };

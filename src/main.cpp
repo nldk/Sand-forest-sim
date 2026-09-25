@@ -13,6 +13,7 @@
 #include "PixelWindow.hpp"
 #include "cell.h"
 #include "trainer.h"
+#include "userCells.h"
 #include "world.h"
 
 
@@ -57,7 +58,7 @@ void runGame(const GenomeSet* genomesIn, bool startPaused = false){
     #endif
 
     while (window.isOpen()) {
-        window.pumpEvents([&world, &window, &ticksPerSecond, &pause](const SDL_Event& e){
+        window.pumpEvents([&world, &window, &ticksPerSecond, &pause, &genomes](const SDL_Event& e){
             if (e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_EQUALS || e.key.keysym.sym == SDLK_KP_PLUS)) {
                 ticksPerSecond = (ticksPerSecond >= 32768) ? 65535 : ticksPerSecond * 2;
             }
@@ -91,6 +92,12 @@ void runGame(const GenomeSet* genomesIn, bool startPaused = false){
                 int bx, by;
                 if (window.windowToBuffer(e.button.x, e.button.y, world.width, world.height, bx, by)) {
                     world.setCellAt(bx, by, new Water(100));
+                }
+            }
+            if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_RIGHT) {
+                int bx, by;
+                if (window.windowToBuffer(e.button.x, e.button.y, world.width, world.height, bx, by)) {
+                    world.setCellAt(bx, by, new Seed(50, genomes));
                 }
             }
             #endif
@@ -154,6 +161,7 @@ void runGame(const GenomeSet* genomesIn, bool startPaused = false){
 }
 
 int main(int argc, char *argv[]){
+
 
     if (argc > 1) {
         #ifdef INCLUDE_TRAINING

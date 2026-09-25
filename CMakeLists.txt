@@ -4,6 +4,7 @@ project(VerticalForest VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+
 add_executable(verticalForest src/main.cpp src/cell.cpp src/world.cpp src/PixelWindow.hpp src/cell.h src/world.h src/rng.hpp src/debug.h src/trainer.h src/trainer.cpp src/json.hpp)
 
 find_package(Threads REQUIRED)
