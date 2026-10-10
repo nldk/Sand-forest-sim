@@ -230,7 +230,7 @@ void World::evaporate(int x, int y, Cell* cell, int tox, int toy){
     switch (cell->kind) {
         case Kind::Water:{
             Water* water = static_cast<Water*>(cell);
-            int evaporation = std::min<int>((getLightAt(x, y) / UINT16_MAX)  * waterEvaporation , moistureProps[static_cast<int>(getCellAt(tox, toy)->kind)].capacity - water->water);
+            int evaporation = std::min<int>((static_cast<double>(getLightAt(x, y)) / UINT16_MAX)  * waterEvaporation , moistureProps[static_cast<int>(getCellAt(tox, toy)->kind)].capacity - water->water);
             water->water -= evaporation;
             moisture[tox + toy * width] += evaporation; 
 
