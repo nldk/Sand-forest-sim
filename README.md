@@ -78,5 +78,8 @@ current tick.
 | `src/PixelWindow.hpp` | Small SDL2 helper that scales a pixel buffer to the window |
 | `src/rng.hpp` | Fast RNG |
 | `src/debug.h` | Compile-time feature switches |
-| `src/rainforest_rocks.{hpp,cpp}` | Procedural rock generator (not yet wired into the build) |
 | `src/json.hpp` | Vendored nlohmann/json |
+
+## License
+
+MIT, see [LICENSE](LICENSE). `src/json.hpp` is [nlohmann/json](https://github.com/nlohmann/json), also MIT.
