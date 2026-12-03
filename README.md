@@ -1,5 +1,9 @@
 # Sand-forest-sim
 
+![A seed grows into a forest, outgrows its water supply and collapses](media/forest.gif)
+
+*A single seed grows into a forest until it outgrows its water supply and collapses (2 minutes of simulation, sped up 6×). In some runs, parts of the forest survive and grow back.*
+
 The program itself is called **Vertical Forest** (`verticalForest`).
 
 A falling-sand style plant simulation. A seed drops onto the ground, sprouts, and
@@ -8,8 +12,6 @@ Each cell has its own food and water and passes them to its neighbours. Light,
 rain and soil moisture are simulated across the whole grid. How a plant grows is
 set by a **genome** per cell type. A built-in trainer evolves genomes over many
 headless runs.
-
-A recording is in [`videos/`](videos/Screencast_20260829_132103.webm).
 
 ## How this was made
 
