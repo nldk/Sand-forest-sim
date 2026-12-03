@@ -28,6 +28,9 @@ cmake --build --preset linux
 
 You need CMake ≥ 3.20, a C++17 compiler and SDL2 (development package).
 
+> **Tip:** the first seed doesn't always make it. It can run out of food or land in dry soil, so you may need to
+> start the sim a few times before the forest takes off. Press `+` a few times to speed it up while you wait.
+
 ## Running
 
 | Command | What it does |
