@@ -1,4 +1,6 @@
-# Vertical Forest
+# Sand-forest-sim
+
+The program itself is called **Vertical Forest** (`verticalForest`).
 
 A falling-sand style plant simulation. A seed drops onto the ground, sprouts, and
 grows a plant made of individual cells (roots, stem, leaf nerves, leaf tissue).
