@@ -230,13 +230,16 @@ void World::evaporate(int x, int y, Cell* cell, int tox, int toy){
     switch (cell->kind) {
         case Kind::Water:{
             Water* water = static_cast<Water*>(cell);
-            int evaporation = std::min<int>((static_cast<double>(getLightAt(x, y)) / UINT16_MAX)  * waterEvaporation , moistureProps[static_cast<int>(getCellAt(tox, toy)->kind)].capacity - water->water);
+            int byLight = static_cast<int>(static_cast<double>(getLightAt(x, y)) / UINT16_MAX * waterEvaporation);
+            int room = moistureProps[static_cast<int>(getCellAt(tox, toy)->kind)].capacity - getMoistureAt(tox, toy);
+            int evaporation = std::min(byLight, std::min(room, static_cast<int>(water->water)));
+            if (evaporation <= 0) {
+                break;
+            }
             water->water -= evaporation;
             moisture[tox + toy * width] += evaporation; 
 
 #ifdef DEBUG
-            // Water leaving for the sky, tracked so the books balance and a real
-            // leak stands out. Debug-only: nothing in the sim reads it back.
             evaporatedTotal += evaporation;
 #endif
         };break;
@@ -348,7 +351,7 @@ void World::rain(){
     #ifdef DEBUG
     if (flood) {
         for (int x = 0; x < width; x++) {
-            setCellAt(rng.below(width), 0, new Water(1000)); 
+            setCellAt(rng.below(width), 0, new Water(900)); 
         }
         return;
     }
@@ -357,7 +360,7 @@ void World::rain(){
     if (raining && rainTick  % 2 == 0) {
         int amountOfRain = rng.below(width/20) + 1;
         for (int i = 0; i < amountOfRain; i++) {
-            setCellAt(rng.below(width), 0, new Water(5000));
+            setCellAt(rng.below(width), 0, new Water(3000));
         }
     }
     if (currentTick >= lastRainingStateSwitch + durationUntilRainStateSwitch){

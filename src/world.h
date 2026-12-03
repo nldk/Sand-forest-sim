@@ -70,7 +70,7 @@ class World{
     bool flood = false;
     uint32_t debugMoistureMax = 0; 
     #endif
-    uint16_t waterEvaporation = 50;
+    uint16_t waterEvaporation = 60;
     uint8_t moistureSpreadDivisor = 2;
     uint8_t moistureSpreadPasses = 2;
     uint16_t moistureSpreadMaxFlow = 0;
