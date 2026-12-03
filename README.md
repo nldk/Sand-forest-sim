@@ -9,6 +9,13 @@ headless runs.
 
 A recording is in [`videos/`](videos/Screencast_20260829_132103.webm).
 
+## How this was made
+
+The simulation itself (the cells, the world, genomes and the game loop in
+`cell`, `world` and `main`) is my own code. I used AI (Claude) for the
+evolutionary trainer (`trainer.{h,cpp}`), the SDL2 helper `PixelWindow.hpp`,
+and for writing this README and the docs in `docs/`.
+
 ## Quick start
 
 ```sh
